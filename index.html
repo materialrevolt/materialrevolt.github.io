@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Megan Baker — Art Historian</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet" />
+  <style>
+
+    /* ── TOKENS ───────────────────────────────────────── */
+    :root {
+      --pink:     #ffb3c6;
+      --yellow:   #fff07c;
+      --mint:     #b8f2d8;
+      --sky:      #a8d8ff;
+      --peach:    #ffcba4;
+      --lavender: #d4b8ff;
+      --coral:    #ff8fa3;
+      --ink:      #111111;
+      --white:    #fffef9;
+      --shadow-lg: 7px 7px 0 var(--ink);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* ── BACKGROUND PATTERN ───────────────────────────── */
+    .memphis-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.13;
+      background-image:
+        radial-gradient(circle, var(--coral) 2px, transparent 2px),
+        radial-gradient(circle, var(--sky) 2px, transparent 2px),
+        radial-gradient(circle, var(--yellow) 1.5px, transparent 1.5px);
+      background-size: 60px 60px, 90px 90px, 40px 40px;
+      background-position: 0 0, 30px 30px, 15px 15px;
+    }
+
+    /* ── PAGE SHELL ───────────────────────────────────── */
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    /* ── PAGE TITLE ───────────────────────────────────── */
+    .page-title-block {
+      padding: 3.5rem 0 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      animation: fadeUp .7s ease both;
+    }
+    .page-title-main {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 9vw, 7.5rem);
+      line-height: .9;
+      letter-spacing: .03em;
+    }
+    .page-title-main .outline {
+      -webkit-text-stroke: 3px var(--ink);
+      color: transparent;
+    }
+    .page-title-aside { padding-top: .6rem; }
+
+    /* Pills — shared base */
+    .page-title-pill,
+    .page-title-pill-btn {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 900;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
+      padding: .25rem .8rem;
+      margin-bottom: .6rem;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    /* Email Me — interactive */
+    .page-title-pill-btn {
+      text-decoration: none;
+      color: var(--ink);
+      cursor: pointer;
+      transition: box-shadow .1s, transform .1s;
+    }
+    .page-title-pill-btn:hover {
+      box-shadow: 1px 1px 0 var(--ink);
+      transform: translate(2px, 2px);
+    }
+    .page-title-pill-btn:active {
+      box-shadow: none;
+      transform: translate(3px, 3px);
+    }
+
+    /* ── SCHOLAR / EDUCATOR / MAKER ───────────────────── */
+    .type-treatments { display: flex; flex-direction: column; gap: 2.2rem; }
+    .type-treat-row {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .type-slab-under { display: inline-block; }
+    .type-slab-under span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: .06em;
+      line-height: 1;
+      display: inline;
+      background-image: linear-gradient(var(--coral) 0%, var(--coral) 100%);
+      background-repeat: no-repeat;
+      background-position: 0 88%;
+      background-size: 100% 10px;
+    }
+    .type-slab-under-yellow span { background-image: linear-gradient(var(--yellow) 0%, var(--yellow) 100%); }
+    .type-slab-under-mint   span { background-image: linear-gradient(var(--mint)   0%, var(--mint)   100%); }
+
+    /* ── BIO CARD ─────────────────────────────────────── */
+    .card-d {
+      margin-top: 2rem;
+      border: 2.5px solid var(--ink);
+      box-shadow: var(--shadow-lg);
+      padding: 1.5rem 2rem 2.2rem;
+      background-color: var(--lavender);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)),
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSIzMCI+PHBhdGggZD0iTTAsMTUgQzUsNSAxMCw1IDE1LDE1IEMyMCwyNSAyNSwyNSAzMCwxNSBDMzUsNSA0MCw1IDQ1LDE1IEM0NywxOSA0OSwyMCA1MCwxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4ZmEzIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMCwyOCBDNSwxOCAxMCwxOCAxNSwyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYThkOGZmIiBzdHJva2Utd2lkdGg9IjEuNSIvPjwvc3ZnPg==");
+      background-repeat: repeat;
+      background-size: 50px 30px;
+    }
+    .card-d p {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+    .card-d p + p { margin-top: 1rem; }
+    .card-d span {
+      font-weight: 900;
+      text-decoration: underline;
+    }
+    .card-d a { color: var(--ink); }
+
+    /* ── ANIMATION ────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────── */
+
+    /* Small phones (≤480px) */
+    @media (max-width: 480px) {
+      .page { padding: 0 1rem 4rem; }
+
+      .page-title-block { flex-direction: column; gap: 1.2rem; padding: 2rem 0 .5rem; }
+      .page-title-main { font-size: clamp(3rem, 18vw, 5rem); }
+      .page-title-aside { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-start; }
+      .page-title-aside br { display: none; }
+      .page-title-pill,
+      .page-title-pill-btn { margin-bottom: 0; }
+
+      .type-treat-row { gap: .6rem; flex-wrap: nowrap; }
+      .type-slab-under span { font-size: clamp(1.1rem, 7.5vw, 2rem); }
+
+      .card-d { padding: 1.2rem 1.2rem 1.6rem; }
+      .card-d p { font-size: .95rem; }
+    }
+
+    /* Large phones / small tablets (481–640px) */
+    @media (min-width: 481px) and (max-width: 640px) {
+      .page { padding: 0 1.25rem 5rem; }
+
+      .page-title-block { flex-direction: column; gap: 1.4rem; padding: 2.5rem 0 .8rem; }
+      .page-title-aside { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-start; }
+      .page-title-aside br { display: none; }
+      .page-title-pill,
+      .page-title-pill-btn { margin-bottom: 0; }
+
+      .type-treat-row { gap: .6rem; flex-wrap: nowrap; }
+      .type-slab-under span { font-size: clamp(1.1rem, 7.5vw, 2rem); }
+    }
+
+    /* Tablets (641–900px) */
+    @media (min-width: 641px) and (max-width: 900px) {
+      .page { padding: 0 1.5rem 5rem; }
+      .page-title-block { gap: 1.8rem; }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="memphis-bg"></div>
+
+<div class="page">
+
+  <div class="page-title-block">
+    <div class="page-title-main">
+      Megan<span class="outline">Baker</span><br><span class="outline">Art</span>Historian
+    </div>
+    <div class="page-title-aside">
+      <div class="page-title-pill" style="background:var(--yellow)">She/They</div><br>
+      <div class="page-title-pill" style="background:var(--coral)">PhD Candidate</div><br>
+      <div class="page-title-pill" style="background:var(--sky)">University of Delaware</div><br>
+      <div class="page-title-pill" style="background:var(--mint)">Salem, MA</div><br>
+      <a class="page-title-pill-btn" href="mailto:mebaker@udel.edu" style="background:var(--lavender)">Email Me</a>
+    </div>
+  </div>
+
+  <div class="type-treatments">
+    <div class="type-treat-row" style="gap:1.5rem">
+      <div class="type-slab-under"><span>Scholar</span></div>
+      <div class="type-slab-under type-slab-under-yellow"><span>Educator</span></div>
+      <div class="type-slab-under type-slab-under-mint"><span>Maker</span></div>
+    </div>
+  </div>
+
+  <div class="card-d">
+    <p>Megan Baker is a scholar of early modern Atlantic World art and material culture whose research explores the intersections of environment, temporality, and power. Her dissertation, <span>Crayon Rebellion: The Material Politics of North American Pastels, 1758-1814</span>, investigates the role of the pastel medium in shaping revolutionary ideas and settler-colonial identities.</p>
+    <p>Taking a hands-on, maker-centric approach to material questions, Megan reconstructs historical methods, a practice that informs her analysis of artworks and is foundational to her object-based pedagogy.</p>
+    <p>Short-term fellowships at the American Antiquarian Society, Boston Athenæum, Huntington Library, Massachusetts Historical Society, Peabody Essex Museum, and Winterthur Museum have supported Megan's research. She has also held year-long predoctoral fellowships at the <a href="https://americanart.si.edu/research/fellowships/fellows/megan-baker">Smithsonian Institution</a> and the <a href="https://www.mceas.org/news/2026/03/02/mceas-fellow-profile-megan-baker">McNeil Center for Early American Studies</a>.</p>
+    <p>Megan holds a Bachelor of Arts in Art History from Columbia University and a Master of Arts in the History of Art from Williams College. She will complete her PhD at the University of Delaware in 2027.</p>
+  </div>
+
+</div>
+</body>
+</html>
